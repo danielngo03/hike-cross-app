@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">Cross_App</string>
+    <string name="app_name">M-Hike</string>
+    <string name="default_notification_channel_id">mhike_notifications</string>
 </resources>

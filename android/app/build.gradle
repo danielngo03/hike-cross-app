@@ -1,6 +1,10 @@
-apply plugin: "com.android.application"
-apply plugin: "org.jetbrains.kotlin.android"
-apply plugin: "com.facebook.react"
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("com.facebook.react")
+// For Firebase
+    id("com.google.gms.google-services")
+}
 
 /**
  * This is the configuration block to customize your React Native Android app.
@@ -60,6 +64,11 @@ react {
 def enableProguardInReleaseBuilds = false
 
 /**
+ * Enable code shrinking and resource shrinking for release builds
+ */
+def enableShrinkResources = true
+
+/**
  * The preferred build flavor of JavaScriptCore (JSC)
  *
  * For example, to use the international variant, you can use:
@@ -84,6 +93,15 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+        }
+    }
+    configurations.all {
+        resolutionStrategy {
+            force 'androidx.core:core:1.16.0'
+            force 'androidx.core:core-ktx:1.16.0'
+        }
     }
     signingConfigs {
         debug {
@@ -105,7 +123,21 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+    // Enable App Bundle split for different languages, densities, and architectures
+    bundle {
+        language {
+            enableSplit = false
+        }
+        density {
+            enableSplit = true
+        }
+        abi {
+            enableSplit = true
+        }
+    }
 }
+
+apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")
 
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
@@ -115,5 +147,33 @@ dependencies {
         implementation("com.facebook.react:hermes-android")
     } else {
         implementation jscFlavor
+    }
+
+    //Import Firebase BoM
+    implementation(platform("com.google.firebase:firebase-bom:34.4.0"))
+
+    //Firebase Auth
+    implementation("com.google.firebase:firebase-auth")
+
+    //Firebase Database
+    implementation("com.google.firebase:firebase-database")
+
+    //Firebase Firestore
+    implementation("com.google.firebase:firebase-firestore")
+
+    //Firebase Cloud Messaging
+    implementation("com.google.firebase:firebase-messaging")
+    
+    // Google Play Services
+    implementation("com.google.android.gms:play-services-base:18.5.0")
+
+    //Mapbox Search SDK modules
+    implementation 'com.mapbox.search:place-autocomplete-ndk27:2.16.0'
+    implementation 'com.mapbox.search:mapbox-search-android-ndk27:2.16.0'
+
+    // Exclude old support libraries from all dependencies
+    configurations.all {
+        exclude group: 'com.android.support', module: 'support-compat'
+        exclude group: 'com.android.support', module: 'support-v4'
     }
 }

@@ -1,6 +1,9 @@
 package com.cross_app
 
 import android.app.Application
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.os.Build
 import com.facebook.react.PackageList
 import com.facebook.react.ReactApplication
 import com.facebook.react.ReactHost
@@ -23,5 +26,22 @@ class MainApplication : Application(), ReactApplication {
   override fun onCreate() {
     super.onCreate()
     loadReactNative(this)
+    
+    // Create notification channel for Android 8.0+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      val channelId = getString(R.string.default_notification_channel_id)
+      val channelName = "M-Hike Notifications"
+      val channelDescription = "Notifications for hikes, likes, comments, and reminders"
+      val importance = NotificationManager.IMPORTANCE_HIGH
+      
+      val channel = NotificationChannel(channelId, channelName, importance).apply {
+        description = channelDescription
+        enableVibration(true)
+        enableLights(true)
+      }
+      
+      val notificationManager = getSystemService(NotificationManager::class.java)
+      notificationManager.createNotificationChannel(channel)
+    }
   }
 }

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "473674841181",
+    "firebase_url": "https://m-hike-app-70280-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "m-hike-app-70280",
+    "storage_bucket": "m-hike-app-70280.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:473674841181:android:e9883fc148f18cb12521b4",
+        "android_client_info": {
+          "package_name": "com.cross_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "473674841181-hnctdd5djrhs6rbvg7ffkj5og5q715dn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cross_app",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB81SnvCdrsTi5RNEmkC1PWRjKaSMPYTkY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
